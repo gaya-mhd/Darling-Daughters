@@ -1,0 +1,10 @@
+{
+  "name": "darling-daughters-premium-staging",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated premium staging prototype for Darling Daughters.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests.mjs"
+  }
+}

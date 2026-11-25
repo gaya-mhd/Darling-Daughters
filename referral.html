@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Make a referral — Darling Daughters staging</title><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="referral">
+  <div data-site-header></div>
+  <main id="main" class="referral-main">
+    <div class="container">
+      <div id="form-intro" class="referral-intro"><p class="eyebrow">Secure referral</p><h1>Tell us how we can help.</h1><p>This guided form makes it easier to provide the right information. You can review everything before submitting.</p><div class="privacy-note"><span aria-hidden="true">●</span><span><strong>Prototype privacy notice:</strong> use synthetic information only. This local demonstration stores records only in this browser and does not send email.</span></div></div>
+      <div id="form-shell" class="form-shell">
+        <div class="form-progress" aria-label="Referral progress">
+          <div class="progress-item is-active" data-progress="0"><span>1</span>Participant</div><div class="progress-item" data-progress="1"><span>2</span>Plan</div><div class="progress-item" data-progress="2"><span>3</span>Services</div><div class="progress-item" data-progress="3"><span>4</span>Referrer</div><div class="progress-item" data-progress="4"><span>5</span>Risks</div><div class="progress-item" data-progress="5"><span>6</span>Review</div>
+        </div>
+        <form id="referral-form" class="referral-form" novalidate>
+          <div id="form-errors" class="form-error-summary" role="alert" tabindex="-1"><strong>Please review the highlighted fields.</strong><div data-error-text></div></div>
+
+          <section class="form-step is-active" data-step="0" aria-labelledby="step-0-title">
+            <div class="step-heading"><p class="eyebrow">Step 1 of 6</p><h2 id="step-0-title">Participant details</h2><p>Start with the person who will receive support.</p></div>
+            <div class="field-grid">
+              <div class="field full"><label for="participant-name">Participant name <span class="required">*</span></label><input id="participant-name" name="participantName" autocomplete="name" required></div>
+              <div class="field"><label for="participant-dob">Date of birth <span class="required">*</span></label><input id="participant-dob" type="date" name="participantDob" required></div>
+              <div class="field"><label for="participant-email">Email</label><input id="participant-email" type="email" name="participantEmail" autocomplete="email"><span class="field-help">Optional if the referrer is the preferred contact.</span></div>
+              <div class="field full"><label for="participant-address">Address <span class="required">*</span></label><input id="participant-address" name="participantAddress" autocomplete="street-address" required></div>
+              <div class="field"><label for="ndis-number">NDIS number</label><input id="ndis-number" name="ndisNumber" inputmode="numeric"></div>
+              <div class="field"><label for="first-nations">Identifies as First Nations?</label><select id="first-nations" name="firstNations"><option value="">Prefer not to say</option><option>Yes</option><option>No</option></select></div>
+            </div>
+            <div class="form-actions"><span></span><button class="button" type="button" data-next>Continue to plan details</button></div>
+          </section>
+
+          <section class="form-step" data-step="1" aria-labelledby="step-1-title">
+            <div class="step-heading"><p class="eyebrow">Step 2 of 6</p><h2 id="step-1-title">Plan and funding</h2><p>Help us understand how support is funded and who manages the plan.</p></div>
+            <div class="field-grid">
+              <fieldset class="field full"><legend>Plan type <span class="required">*</span></legend><div class="choice-grid"><label class="choice-card"><input type="radio" name="planType" value="NDIA managed" required><span><strong>NDIA managed</strong><span>Invoices are managed through the NDIA.</span></span></label><label class="choice-card"><input type="radio" name="planType" value="Plan managed"><span><strong>Plan managed</strong><span>A plan manager handles invoices.</span></span></label><label class="choice-card"><input type="radio" name="planType" value="Self-managed"><span><strong>Self-managed</strong><span>The participant manages their funding.</span></span></label></div></fieldset>
+              <div class="field"><label for="plan-start">Plan start date</label><input id="plan-start" type="date" name="planStart"></div><div class="field"><label for="plan-end">Plan end date</label><input id="plan-end" type="date" name="planEnd"></div>
+              <div class="field"><label for="plan-manager">Plan manager</label><input id="plan-manager" name="planManager"></div><div class="field"><label for="plan-contact">Manager contact</label><input id="plan-contact" name="planManagerContact"></div>
+              <div class="field full"><label for="funds-hours">Approved funds or support hours</label><textarea id="funds-hours" name="fundsHours" placeholder="For example: 8 hours per week for community access"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button button-back" type="button" data-back>Back</button><button class="button" type="button" data-next>Continue to services</button></div>
+          </section>
+
+          <section class="form-step" data-step="2" aria-labelledby="step-2-title">
+            <div class="step-heading"><p class="eyebrow">Step 3 of 6</p><h2 id="step-2-title">Support required</h2><p>Select all services that may be relevant. Our team can help refine this later.</p></div>
+            <fieldset class="field"><legend>Services <span class="required">*</span></legend><div class="choice-grid">
+              <label class="choice-card"><input type="checkbox" name="services" value="Personal care"><span><strong>Personal care</strong><span>Daily routines and personal wellbeing.</span></span></label>
+              <label class="choice-card"><input type="checkbox" name="services" value="Community access"><span><strong>Community access</strong><span>Activities, appointments and connection.</span></span></label>
+              <label class="choice-card"><input type="checkbox" name="services" value="Support coordination"><span><strong>Support coordination</strong><span>Guidance to use a plan effectively.</span></span></label>
+              <label class="choice-card"><input type="checkbox" name="services" value="Nursing care"><span><strong>Nursing care</strong><span>Clinical care and health support.</span></span></label>
+              <label class="choice-card"><input type="checkbox" name="services" value="Household support"><span><strong>Household support</strong><span>Cleaning, meals and practical help.</span></span></label>
+              <label class="choice-card"><input type="checkbox" name="services" value="Supported living"><span><strong>Supported living</strong><span>Individualised support at home.</span></span></label>
+            </div></fieldset>
+            <div class="field-grid" style="margin-top:28px"><div class="field"><label for="service-location">Preferred service location <span class="required">*</span></label><select id="service-location" name="serviceLocation" required><option value="">Select</option><option>At home</option><option>In the community</option><option>Onsite/shared support</option><option>Not sure</option></select></div><div class="field"><label for="appointment-contact">Who should we contact? <span class="required">*</span></label><select id="appointment-contact" name="appointmentContact" required><option value="">Select</option><option>Participant directly</option><option>Referrer</option><option>Family or representative</option></select></div><div class="field full"><label for="service-notes">Anything else we should understand?</label><textarea id="service-notes" name="serviceNotes"></textarea></div></div>
+            <div class="form-actions"><button class="button button-back" type="button" data-back>Back</button><button class="button" type="button" data-next>Continue to referrer</button></div>
+          </section>
+
+          <section class="form-step" data-step="3" aria-labelledby="step-3-title">
+            <div class="step-heading"><p class="eyebrow">Step 4 of 6</p><h2 id="step-3-title">Referrer details</h2><p>Tell us who is making this referral and the best way to follow up.</p></div>
+            <div class="field-grid"><div class="field"><label for="referrer-name">Your name <span class="required">*</span></label><input id="referrer-name" name="referrerName" autocomplete="name" required></div><div class="field"><label for="organisation">Organisation</label><input id="organisation" name="organisation" autocomplete="organization"></div><div class="field"><label for="referrer-email">Email <span class="required">*</span></label><input id="referrer-email" type="email" name="referrerEmail" autocomplete="email" required></div><div class="field"><label for="referrer-phone">Phone <span class="required">*</span></label><input id="referrer-phone" type="tel" name="referrerPhone" autocomplete="tel" required></div><div class="field full"><label for="contact-details">Preferred contact arrangements</label><textarea id="contact-details" name="contactDetails" placeholder="Best days, times or any communication needs"></textarea></div></div>
+            <div class="form-actions"><button class="button button-back" type="button" data-back>Back</button><button class="button" type="button" data-next>Continue to risks</button></div>
+          </section>
+
+          <section class="form-step" data-step="4" aria-labelledby="step-4-title">
+            <div class="step-heading"><p class="eyebrow">Step 5 of 6</p><h2 id="step-4-title">Safety and support considerations</h2><p>Share what is known. Choose “Not known” where an assessment is still required.</p></div>
+            <div id="risk-list" class="risk-list"></div>
+            <div class="field" style="margin-top:25px"><label for="additional-comment">Additional information</label><textarea id="additional-comment" name="additionalComment"></textarea></div>
+            <div class="form-actions"><button class="button button-back" type="button" data-back>Back</button><button class="button" type="button" data-next>Review referral</button></div>
+          </section>
+
+          <section class="form-step" data-step="5" aria-labelledby="step-5-title">
+            <div class="step-heading"><p class="eyebrow">Step 6 of 6</p><h2 id="step-5-title">Review and submit</h2><p>Check the summary below. You can go back to update any section.</p></div>
+            <div id="review-grid" class="review-grid"></div>
+            <div class="consent-box"><label class="choice-card"><input id="consent" type="checkbox" name="consent" required><span><strong>I confirm this is synthetic prototype data.</strong><span>No real participant, health or contact information has been entered.</span></span></label></div>
+            <div class="form-actions"><button class="button button-back" type="button" data-back>Back</button><button class="button" type="submit">Submit prototype referral</button></div>
+          </section>
+        </form>
+      </div>
+      <section id="success-panel" class="success-panel" aria-live="polite"><div class="success-icon">✓</div><p class="eyebrow">Referral received</p><h2>Thank you. Your prototype record is saved.</h2><p>In production, the referrer would receive a confirmation email and the care team would be notified.</p><div id="reference" class="reference"></div><div class="button-row" style="justify-content:center"><a class="button" href="dashboard.html">View dashboard</a><a class="button button-quiet" href="referral.html">Create another test</a></div></section>
+    </div>
+  </main>
+  <div data-site-footer></div>
+  <script src="site-shell.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="referral.js" defer></script>
+</body>
+</html>

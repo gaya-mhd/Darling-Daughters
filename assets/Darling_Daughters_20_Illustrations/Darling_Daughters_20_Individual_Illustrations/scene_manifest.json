@@ -1,0 +1,302 @@
+[
+  {
+    "scene": "01_Neighbourhood_Walk",
+    "original_panel_size": [
+      302,
+      302
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "02_Walking_The_Dog",
+    "original_panel_size": [
+      273,
+      302
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "03_Grocery_Shopping",
+    "original_panel_size": [
+      320,
+      302
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "04_Cooking_Together",
+    "original_panel_size": [
+      304,
+      302
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "05_Cafe_Companionship",
+    "original_panel_size": [
+      312,
+      302
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "06_Gardening",
+    "original_panel_size": [
+      302,
+      249
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "07_Community_Outing",
+    "original_panel_size": [
+      273,
+      249
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "08_Public_Transport",
+    "original_panel_size": [
+      320,
+      249
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "09_Life_Skills",
+    "original_panel_size": [
+      299,
+      249
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "10_Support_Coordination",
+    "original_panel_size": [
+      312,
+      249
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "11_Meal_Planning",
+    "original_panel_size": [
+      283,
+      228
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "12_Laundry_Support",
+    "original_panel_size": [
+      273,
+      228
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "13_Choosing_Outfits",
+    "original_panel_size": [
+      320,
+      228
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "14_Nursing_Support",
+    "original_panel_size": [
+      311,
+      228
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "15_Chess_Companionship",
+    "original_panel_size": [
+      312,
+      228
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "16_Group_Art_Activity",
+    "original_panel_size": [
+      281,
+      245
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "17_Employment_Learning",
+    "original_panel_size": [
+      256,
+      245
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "18_Independent_Living",
+    "original_panel_size": [
+      290,
+      245
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "19_Exercise_Wellbeing",
+    "original_panel_size": [
+      291,
+      245
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  },
+  {
+    "scene": "20_Community_Together",
+    "original_panel_size": [
+      312,
+      245
+    ],
+    "high_resolution": [
+      1920,
+      1440
+    ],
+    "web_size": [
+      1200,
+      900
+    ]
+  }
+]
