@@ -61,6 +61,63 @@ document.querySelectorAll('[data-accordion]').forEach((item) => {
   });
 });
 
+document.querySelectorAll('[data-service-explorer]').forEach((explorer) => {
+  const tablist = explorer.querySelector('[role="tablist"]');
+  const tabs = [...explorer.querySelectorAll('[data-service-tab]')];
+  const collections = [...explorer.querySelectorAll('[data-service-collection]')];
+  if (!tablist || tabs.length !== collections.length) return;
+
+  explorer.classList.add('is-enhanced');
+  tablist.hidden = false;
+
+  const activateTab = (tab, moveFocus = false) => {
+    tabs.forEach((item) => {
+      const selected = item === tab;
+      const panel = explorer.querySelector(`#${item.getAttribute('aria-controls')}`);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      if (panel) panel.hidden = !selected;
+    });
+    if (moveFocus) tab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : index + (event.key === 'ArrowRight' ? 1 : -1);
+      if (nextIndex < 0) nextIndex = tabs.length - 1;
+      if (nextIndex >= tabs.length) nextIndex = 0;
+      activateTab(tabs[nextIndex], true);
+    });
+  });
+  activateTab(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
+
+  collections.forEach((collection) => {
+    const button = collection.querySelector('[data-service-expand]');
+    const label = button?.querySelector('[data-expand-label]');
+    const cards = [...collection.querySelectorAll('.illustrated-service-card')];
+    const serviceName = collection.dataset.serviceName || '';
+    if (!button || !label || cards.length < 2) return;
+
+    collection.classList.add('is-enhanced');
+    cards.forEach((card, cardIndex) => card.style.setProperty('--service-card-index', cardIndex + 1));
+    button.hidden = false;
+
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      collection.classList.toggle('is-expanded', !expanded);
+      label.textContent = expanded ? `View all 12 ${serviceName} services` : 'Show fewer services';
+      if (expanded) {
+        const collectionTop = collection.getBoundingClientRect().top;
+        if (collectionTop < 0) collection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const track = carousel.querySelector('[data-carousel-track]');
   const previous = carousel.querySelector('[data-carousel-prev]');
@@ -71,7 +128,7 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
 
   const visibleCount = () => {
     if (window.innerWidth <= 620) return 1;
-    if (window.innerWidth <= 980) return 2;
+    if (window.innerWidth <= 850) return 2;
     return 3;
   };
 

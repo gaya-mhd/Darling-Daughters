@@ -30,8 +30,11 @@ const footer = `<footer class="site-footer"><div class="container footer-grid">
     <h2 id="footer-services-title">Our services</h2>
     <h3>Aged care</h3>
     <a href="in-home-aged-care.html">In-home aged care</a>
+    <a href="household-support.html">Household support</a>
     <h3>NDIS</h3>
     <a href="ndis-support.html">NDIS support</a>
+    <a href="personal-care.html">Personal care</a>
+    <a href="supported-living.html">Supported living</a>
     <a href="support-coordination.html">NDIS support coordination</a>
     <a href="capacity-building.html">Capacity building</a>
     <a href="community-access.html">Community access</a>
