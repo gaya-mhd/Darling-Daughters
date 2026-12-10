@@ -2,9 +2,9 @@
   "name": "darling-daughters-premium-staging",
   "version": "1.0.0",
   "private": true,
-  "description": "Isolated premium staging prototype for Darling Daughters.",
+  "description": "Darling Daughters website with Microsoft 365 form integration.",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests.mjs"
+    "test": "node test-runner.mjs"
   }
 }

@@ -5,17 +5,18 @@ const header = `
   <div class="prototype-bar"><strong>Private staging prototype</strong><span>Synthetic data only · Not connected to the live website</span></div>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Darling Daughters home"><img src="assets/logo.png" alt="Darling Daughters"></a>
-    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button>
+    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only" data-menu-label>Open menu</span></button>
     <nav id="primary-nav" class="primary-nav" data-navigation aria-label="Primary navigation">
       <a href="index.html" data-nav-page="home">Home</a><a href="about.html" data-nav-page="about">About</a>
       <div class="nav-group"><button class="submenu-button" type="button" data-submenu-button aria-expanded="false" aria-controls="services-menu">Services</button><div id="services-menu" class="nav-dropdown">
         <a href="services.html" data-nav-page="services"><strong>All services</strong><span>Explore our complete support directory</span></a>
-        <a href="ndis.html" data-nav-page="ndis"><strong>NDIS support</strong><span>Choice, independence and community participation</span></a>
-        <a href="sda-housing-partners.html" data-nav-page="sda-housing"><strong>SDA housing partners</strong><span>Independent housing options and separate support choices</span></a>
+        <a href="ndis.html" data-nav-page="ndis"><strong>NDIS support overview</strong><span>Explore disability support pathways and services</span></a>
+        <a href="ndis-support.html"><strong>Individual NDIS support</strong><span>Participant-led help with daily life and personal goals</span></a>
         <a href="support-at-home.html" data-nav-page="support-at-home"><strong>Support at Home</strong><span>Practical and clinical support in your own home</span></a>
-        <a href="nursing-care.html"><strong>Nursing care</strong><span>Planned clinical care within assessed scope</span></a>
+        <a href="nursing-care.html"><strong>Nursing care</strong><span>Cross-service clinical care within assessed scope</span></a>
+        <a href="sda-housing-partners.html" data-nav-page="sda-housing"><strong>SDA housing partners</strong><span>Independent housing options and separate support choices</span></a>
       </div></div>
-      <a href="locations.html" data-nav-page="locations">Locations</a><a href="resources.html" data-nav-page="resources">Resources</a><a href="contact.html" data-nav-page="contact">Contact</a>
+      <a href="locations.html" data-nav-page="locations">Locations</a><a href="resources.html" data-nav-page="resources">Resources</a><a href="contact.html" data-nav-page="contact">Contact</a><a class="button button-small mobile-nav-referral" href="referral.html">Make a referral</a>
     </nav>
     <div class="header-actions"><a class="phone-link" href="tel:1800244449">1800 244 449</a><a class="button button-small" href="referral.html">Make a referral</a></div>
   </div></header>`;
@@ -28,17 +29,20 @@ const footer = `<footer class="site-footer"><div class="container footer-grid">
   </div>
   <nav class="footer-column footer-services" aria-labelledby="footer-services-title">
     <h2 id="footer-services-title">Our services</h2>
-    <h3>Aged care</h3>
+    <h3>Explore services</h3>
+    <a href="services.html">All services</a>
+    <a href="ndis.html">NDIS support overview</a>
+    <a href="support-at-home.html">Support at Home</a>
+    <h3>NDIS support</h3>
+    <a href="ndis-support.html">Individual NDIS support</a>
+    <a href="support-coordination.html">Support coordination</a>
+    <a href="supported-living.html">Supported living</a>
+    <h3>Support at Home</h3>
     <a href="in-home-aged-care.html">In-home aged care</a>
     <a href="household-support.html">Household support</a>
-    <h3>NDIS</h3>
-    <a href="ndis-support.html">NDIS support</a>
-    <a href="personal-care.html">Personal care</a>
-    <a href="supported-living.html">Supported living</a>
-    <a href="support-coordination.html">NDIS support coordination</a>
-    <a href="capacity-building.html">Capacity building</a>
-    <a href="community-access.html">Community access</a>
+    <h3>Other pathways</h3>
     <a href="nursing-care.html">Nursing care</a>
+    <a href="sda-housing-partners.html">SDA housing partners</a>
   </nav>
   <div class="footer-column footer-contact">
     <h2>Contact us</h2>
@@ -79,3 +83,16 @@ const footerTarget = document.querySelector('[data-site-footer]');
 if (headerTarget) headerTarget.outerHTML = header;
 if (footerTarget) footerTarget.outerHTML = footer;
 document.body.dataset.page = page;
+
+if (!document.querySelector('[data-search-assistant]')) {
+  const assistantMount = document.createElement('div');
+  assistantMount.dataset.searchAssistant = '';
+  document.body.append(assistantMount);
+}
+
+if (!document.querySelector('script[data-search-assistant-script]')) {
+  const assistantScript = document.createElement('script');
+  assistantScript.src = 'search-assistant.js';
+  assistantScript.dataset.searchAssistantScript = '';
+  document.body.append(assistantScript);
+}

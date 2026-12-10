@@ -2,10 +2,32 @@ const menuButton = document.querySelector('[data-menu-button]');
 const navigation = document.querySelector('[data-navigation]');
 
 if (menuButton && navigation) {
+  const menuLabel = menuButton.querySelector('[data-menu-label]');
+  const closeNavigation = (returnFocus = false) => {
+    menuButton.setAttribute('aria-expanded', 'false');
+    navigation.classList.remove('is-open');
+    if (menuLabel) menuLabel.textContent = 'Open menu';
+    if (returnFocus) menuButton.focus();
+  };
+
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!open));
     navigation.classList.toggle('is-open', !open);
+    if (menuLabel) menuLabel.textContent = open ? 'Open menu' : 'Close menu';
+  });
+
+  navigation.addEventListener('click', (event) => {
+    if (event.target.closest('a') && window.matchMedia('(max-width: 850px)').matches) closeNavigation();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
+    closeNavigation(true);
+  });
+
+  window.addEventListener('resize', () => {
+    if (!window.matchMedia('(max-width: 850px)').matches) closeNavigation();
   });
 }
 
@@ -32,10 +54,26 @@ document.addEventListener('click', (event) => {
 
 const currentPage = document.body.dataset.page;
 if (currentPage) {
-  document.querySelectorAll(`[data-nav-page="${currentPage}"]`).forEach((link) => {
+  document.querySelectorAll(`.primary-nav > a[data-nav-page="${currentPage}"]`).forEach((link) => {
     link.classList.add('is-current');
     link.setAttribute('aria-current', 'page');
   });
+}
+
+const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+const serviceFiles = new Set([
+  'services.html', 'ndis.html', 'ndis-support.html', 'personal-care.html', 'community-access.html',
+  'support-coordination.html', 'capacity-building.html', 'supported-living.html', 'support-at-home.html',
+  'in-home-aged-care.html', 'household-support.html', 'nursing-care.html', 'sda-housing-partners.html'
+]);
+if (serviceFiles.has(currentFile)) {
+  const servicesButton = document.querySelector('[data-submenu-button]');
+  const exactServiceLink = document.querySelector(`.nav-dropdown a[href="${currentFile}"]`);
+  servicesButton?.classList.add('is-current');
+  if (exactServiceLink) {
+    exactServiceLink.classList.add('is-current');
+    exactServiceLink.setAttribute('aria-current', 'page');
+  }
 }
 
 document.querySelectorAll('[data-year]').forEach((node) => {
@@ -54,12 +92,57 @@ document.querySelectorAll('[data-accordion]').forEach((item) => {
   const trigger = item.querySelector('button');
   const panel = item.querySelector('[data-accordion-panel]');
   if (!trigger || !panel) return;
+  const accordionIndex = [...document.querySelectorAll('[data-accordion]')].indexOf(item) + 1;
+  const pageName = document.body.dataset.page || 'page';
+  trigger.type = 'button';
+  trigger.id ||= `${pageName}-accordion-trigger-${accordionIndex}`;
+  panel.id ||= `${pageName}-accordion-panel-${accordionIndex}`;
+  trigger.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('aria-labelledby', trigger.id);
+  panel.setAttribute('role', 'region');
+  panel.hidden = trigger.getAttribute('aria-expanded') !== 'true';
   trigger.addEventListener('click', () => {
     const open = trigger.getAttribute('aria-expanded') === 'true';
     trigger.setAttribute('aria-expanded', String(!open));
     panel.hidden = open;
   });
 });
+
+const contactForm = document.querySelector('#contact-demo-form');
+const contactMessage = document.querySelector('#contact-demo-message');
+if (contactForm && contactMessage) {
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    contactMessage.classList.remove('is-visible');
+    if (!contactForm.reportValidity()) return;
+    const button = contactForm.querySelector('button[type="submit"]');
+    const originalLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+    data.sourcePage = window.location.pathname;
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'We could not send your enquiry. Please try again.');
+      contactForm.reset();
+      contactMessage.classList.remove('is-error');
+      contactMessage.textContent = `Thank you. Your enquiry has been sent to Darling Daughters. Reference: ${result.reference}`;
+    } catch (error) {
+      contactMessage.classList.add('is-error');
+      contactMessage.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = originalLabel;
+      contactMessage.classList.add('is-visible');
+      contactMessage.focus();
+    }
+  });
+}
 
 document.querySelectorAll('[data-service-explorer]').forEach((explorer) => {
   const tablist = explorer.querySelector('[role="tablist"]');

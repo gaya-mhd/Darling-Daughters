@@ -1,4 +1,4 @@
-DARLING DAUGHTERS — 20 INDIVIDUAL WEBSITE ILLUSTRATIONS
+DARLING DAUGHTERS: 20 INDIVIDUAL WEBSITE ILLUSTRATIONS
 
 High_Resolution_PNG_1920x1440:
   20 separate 1920 × 1440 PNG files, cropped and upscaled from the original illustration board.

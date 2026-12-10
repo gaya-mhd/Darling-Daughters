@@ -29,17 +29,22 @@ function showStep(index) {
   progress.forEach((item, itemIndex) => {
     item.classList.toggle('is-active', itemIndex === currentStep);
     item.classList.toggle('is-complete', itemIndex < currentStep);
+    if (itemIndex === currentStep) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
   });
   errorSummary.classList.remove('is-visible');
   if (currentStep === steps.length - 1) renderReview();
   document.querySelector('#form-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const heading = steps[currentStep].querySelector('h2');
+  window.setTimeout(() => heading?.focus({ preventScroll: true }), 350);
 }
 
 function validateStep() {
   const active = steps[currentStep];
   const required = [...active.querySelectorAll('[required]')];
-  let firstInvalid = null;
   const missing = [];
+  active.querySelectorAll('.field-error').forEach((error) => error.classList.remove('is-visible'));
+  active.querySelectorAll('.field-group-invalid').forEach((group) => group.classList.remove('field-group-invalid'));
 
   required.forEach((field) => {
     let valid = field.checkValidity();
@@ -48,9 +53,10 @@ function validateStep() {
     }
     if (!valid) {
       field.setAttribute('aria-invalid', 'true');
-      firstInvalid ||= field;
-      const label = active.querySelector(`label[for="${field.id}"]`)?.textContent || field.name || 'Required field';
-      if (!missing.includes(label.trim())) missing.push(label.trim());
+      const fieldset = field.closest('fieldset');
+      const label = fieldset?.querySelector('legend')?.textContent || active.querySelector(`label[for="${field.id}"]`)?.textContent || field.name || 'Required field';
+      if (fieldset) fieldset.classList.add('field-group-invalid');
+      if (!missing.some((item) => item.label === label.trim())) missing.push({ label: label.trim(), id: fieldset?.id || field.id });
     } else {
       field.removeAttribute('aria-invalid');
     }
@@ -58,16 +64,17 @@ function validateStep() {
 
   if (currentStep === 2 && !active.querySelector('input[name="services"]:checked')) {
     const serviceInput = active.querySelector('input[name="services"]');
+    const serviceFieldset = serviceInput.closest('fieldset');
     serviceInput.setAttribute('aria-invalid', 'true');
-    firstInvalid ||= serviceInput;
-    missing.push('Select at least one service');
+    serviceFieldset?.classList.add('field-group-invalid');
+    document.querySelector('#services-error')?.classList.add('is-visible');
+    missing.push({ label: 'Select at least one service', id: serviceFieldset?.id || serviceInput.id });
   }
 
   if (missing.length) {
-    errorText.textContent = missing.join(' · ');
+    errorText.innerHTML = `<ul>${missing.map(({ label, id }) => `<li>${id ? `<a href="#${id}">${safe(label)}</a>` : safe(label)}</li>`).join('')}</ul>`;
     errorSummary.classList.add('is-visible');
     errorSummary.focus();
-    firstInvalid?.focus();
     return false;
   }
   return true;
@@ -106,28 +113,46 @@ document.querySelectorAll('[data-next]').forEach((button) => button.addEventList
 }));
 document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => showStep(currentStep - 1)));
 
-form.addEventListener('input', (event) => event.target.removeAttribute('aria-invalid'));
-form.addEventListener('submit', (event) => {
+form.addEventListener('input', (event) => {
+  event.target.removeAttribute('aria-invalid');
+  const fieldset = event.target.closest('fieldset');
+  if (fieldset) {
+    fieldset.classList.remove('field-group-invalid');
+    fieldset.querySelector('.field-error')?.classList.remove('is-visible');
+  }
+});
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!validateStep()) return;
   const data = values();
-  const reference = `DD-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
-  const records = JSON.parse(localStorage.getItem('ddPrototypeReferrals') || '[]');
-  records.unshift({
-    reference,
-    createdAt: new Date().toISOString(),
-    status: 'New',
-    participantName: data.participantName,
-    referrerName: data.referrerName,
-    referrerEmail: data.referrerEmail,
-    services: [...form.querySelectorAll('input[name="services"]:checked')].map((input) => input.value),
-    serviceLocation: data.serviceLocation,
-    payload: data
-  });
-  localStorage.setItem('ddPrototypeReferrals', JSON.stringify(records));
-  document.querySelector('#form-intro').hidden = true;
-  document.querySelector('#form-shell').hidden = true;
-  document.querySelector('#reference').textContent = reference;
-  document.querySelector('#success-panel').classList.add('is-visible');
-  document.querySelector('#success-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  data.sourcePage = window.location.pathname;
+  const button = form.querySelector('button[type="submit"]');
+  const originalLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Sending referral…';
+  errorSummary.classList.remove('is-visible');
+  try {
+    const response = await fetch('/api/referrals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || 'We could not send the referral. Please try again.');
+    document.querySelector('#form-intro').hidden = true;
+    document.querySelector('#form-shell').hidden = true;
+    document.querySelector('#reference').textContent = result.reference;
+    const successPanel = document.querySelector('#success-panel');
+    successPanel.classList.add('is-visible');
+    successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.reset();
+    window.setTimeout(() => successPanel.querySelector('h2')?.focus({ preventScroll: true }), 350);
+  } catch (error) {
+    errorText.textContent = error.message;
+    errorSummary.classList.add('is-visible');
+    errorSummary.focus();
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
 });
