@@ -6,3 +6,4 @@ npm-debug.log*
 .staging-server.*.log
 *.xlsx
 *.csv
+.vercel

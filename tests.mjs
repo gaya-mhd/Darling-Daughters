@@ -7,7 +7,7 @@ const individualServicePages = ['personal-care.html', 'community-access.html', '
 const servicePages = [...individualServicePages, 'ndis-support.html'];
 const pages = ['index.html', 'about.html', 'services.html', 'ndis.html', 'sda-housing-partners.html', 'support-at-home.html', ...servicePages, 'locations.html', 'resources.html', 'contact.html', 'referral.html', 'privacy-policy.html', 'terms-and-conditions.html', 'dashboard.html', 'illustration-review.html'];
 const publicPages = pages.filter((page) => !['dashboard.html', 'illustration-review.html'].includes(page));
-const supportFiles = ['styles.css', 'illustration-review.css', 'app.js', 'site-shell.js', 'search-assistant.js', 'referral.js', 'dashboard.js', 'form-backend.js', 'server.js', 'test-runner.mjs'];
+const supportFiles = ['styles.css', 'illustration-review.css', 'app.js', 'site-shell.js', 'search-assistant.js', 'accessibility-widget.js', 'referral.js', 'dashboard.js', 'form-backend.js', 'server.js', 'test-runner.mjs'];
 const emDashAuditFiles = [...pages, ...supportFiles, 'tests.mjs', 'assets/Darling_Daughters_20_Illustrations/Darling_Daughters_20_Individual_Illustrations/README.txt'];
 const failures = [];
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -52,6 +52,8 @@ const supportCoordination = read('support-coordination.html');
 const capacityBuilding = read('capacity-building.html');
 const communityAccess = read('community-access.html');
 const nursingCare = read('nursing-care.html');
+const locations = read('locations.html');
+const resources = read('resources.html');
 const illustrationReview = read('illustration-review.html');
 const referral = read('referral.html');
 const contact = read('contact.html');
@@ -61,6 +63,7 @@ const terms = read('terms-and-conditions.html');
 const css = read('styles.css');
 const app = read('app.js');
 const searchAssistant = read('search-assistant.js');
+const accessibilityWidget = read('accessibility-widget.js');
 const server = read('server.js');
 const formBackend = read('form-backend.js');
 const serviceCardTitles = [...services.matchAll(/class="illustrated-service-card"[^>]*>[\s\S]*?<h4>(.*?)<\/h4>/g)].map((match) => match[1]);
@@ -108,7 +111,7 @@ const checks = [
   [homepage.includes('class="home-process-action"') && homepage.includes('href="contact.html">Send an enquiry'), 'Homepage support process must include a clear contact action'],
   [!homepage.includes('25,000+') && !homepage.includes('250+') && !homepage.includes('50+') && !homepage.includes('Private staging sample figures only'), 'Homepage must not include synthetic impact statistics or their disclaimer'],
   [homepage.includes('assets/home-process/cafe-companionship.webp') && homepage.includes('17_Employment_Learning.webp') && homepage.includes('assets/home-process/walking-the-dog.webp'), 'Homepage must use all three approved optimised illustrations'],
-  [(homepage.match(/loading="lazy" decoding="async"/g) || []).length === 3, 'Homepage process illustrations must use deferred decoding and loading'],
+  [(homepage.match(/class="home-process-illustration"><img[^>]+loading="lazy" decoding="async"/g) || []).length === 3, 'Homepage process illustrations must use deferred decoding and loading'],
   [homepage.includes('Two people talking together at a café') && homepage.includes('Two people exploring learning and support options together') && homepage.includes('Two people walking a dog together'), 'Homepage process illustrations must have meaningful alt text'],
   [homepage.includes('Onsite Shared Support (OSS)') && homepage.includes('Specialist Disability Accommodation (SDA)'), 'Homepage must explain OSS and SDA terminology'],
   [homepage.includes('home-service-consultation') && !homepage.includes('home-service-number">06'), 'Homepage consultation card must not appear as a numbered service'],
@@ -117,11 +120,25 @@ const checks = [
   [css.includes('.home-process-grid') && css.includes('.home-process-illustration') && !css.includes('.home-impact-grid'), 'Homepage process styles must replace obsolete impact styles'],
   [!homepage.toLowerCase().includes('geelong'), 'Homepage source must not mention Geelong'],
   [!shell.toLowerCase().includes('geelong'), 'Shared footer must not introduce an unverified Geelong service-area claim'],
+  [!locations.toLowerCase().includes('geelong') && !resources.toLowerCase().includes('geelong') && !searchAssistant.toLowerCase().includes('geelong'), 'Active location, resource and search sources must not claim Geelong coverage'],
+  [locations.includes('<title>Melbourne Service Areas | Darling Daughters</title>') && locations.includes('Support that starts close to home.') && locations.includes('Darling Daughters is based in Heidelberg Heights'), 'Locations page must use the approved Melbourne-focused title, hero and local base'],
+  [locations.includes('Illustrative Melbourne guide') && locations.includes('This is not a live coverage, distance or availability map.') && locations.includes('does not guarantee current availability'), 'Locations atlas must clearly state that its visual and suburb examples are indicative'],
+  [(locations.match(/class="locations-directory"/g) || []).length === 1 && (locations.match(/class="locations-region-number"/g) || []).length === 3 && ['Heidelberg Heights','Bundoora','Ivanhoe','Rosanna','Greensborough','Mill Park','Richmond','Hawthorn','Malvern','Toorak','Lower Templestowe','Watsonia'].every((suburb) => locations.includes(`<li>${suburb}</li>`)), 'Locations page must retain all approved Melbourne suburbs in one semantic three-region directory'],
+  [locations.includes('What to include') && locations.includes('not a live coverage checker') && locations.includes('before confirming coverage with you') && (locations.match(/class="locations-brief-list"/g) || []).length === 1, 'Locations page must combine practical enquiry details and the coverage confirmation process'],
+  [!locations.includes('locations-settings-section') && !locations.includes('locations-pathway-section') && (locations.match(/<section/g) || []).length === 5, 'Locations page must remove the standalone support-settings and confirmation-pathway sections'],
+  [(locations.match(/data-accordion/g) || []).length === 6 && locations.includes('Do you support every suburb listed on this page?') && locations.includes('What if my suburb is not listed?') && locations.includes('When is my location considered confirmed?'), 'Locations page must include the three highest-value accessible location FAQ accordions'],
+  [(locations.match(/href="contact.html"/g) || []).length >= 3 && locations.includes('href="services.html">Explore services') && !locations.includes('Explore support options'), 'Locations page must prioritise Contact while retaining one service exploration pathway'],
+  [!locations.includes('navigator.geolocation') && !locations.includes('mapbox') && !locations.includes('google.maps') && !locations.includes('available now') && !locations.includes('near me'), 'Locations page must not introduce geolocation, mapping dependencies or instant-availability claims'],
+  [css.includes('.locations-atlas-layout') && css.includes('.locations-map-card') && css.includes('.locations-directory') && css.includes('.locations-brief-layout') && !css.includes('.locations-settings-grid') && !css.includes('.locations-pathway'), 'Locations atlas, directory and combined enquiry guidance must have scoped styles without obsolete section rules'],
   [shell.includes('support-at-home.html'), 'Shared navigation must link to Support at Home'],
   [shell.includes('locations.html'), 'Shared navigation must link to Locations'],
   [shell.includes('resources.html'), 'Shared navigation must link to Resources'],
   [shell.includes('contact.html'), 'Shared navigation must link to Contact'],
-  [(homepage.match(/<section/g) || []).length === 4, 'Homepage must remain focused on hero, services, process and contact'],
+  [(homepage.match(/<section/g) || []).length === 5, 'Homepage must remain focused on hero, services, story, process and contact'],
+  [homepage.includes('id="home-story-title"') && homepage.includes('The person comes before the roster.') && homepage.includes('href="about.html">Read our story'), 'Homepage must include the approved compact human-story bridge'],
+  [!homepage.includes('home-service-art') && !homepage.includes('home-service-card-illustrated'), 'Homepage service cards must remain free of decorative illustrations'],
+  [homepage.includes('class="home-signature-line"') && css.includes('.home-signature-line path'), 'Homepage must include one restrained continuous-line signature motif'],
+  [homepage.includes('15_Chess_Companionship.webp') && homepage.includes('Two people enjoying a game of chess together'), 'Homepage story must use an approved illustration with meaningful alternative text'],
   [about.includes('Rhea Dhir') && about.includes('Founder and Director'), 'About page must include the verified founder profile'],
   [about.includes('assets/rhea-dhir-founder.jpeg'), 'About page must use the local founder portrait'],
   [fs.existsSync(path.join(root, 'assets', 'rhea-dhir-founder.jpeg')), 'Founder portrait asset must exist'],
@@ -164,7 +181,11 @@ const checks = [
   [sda.includes('independent SDA providers') && sda.includes('relevant housing provider'), 'SDA page must attribute property responsibilities to independent housing providers'],
   [(sda.match(/data-accordion/g) || []).length === 12, 'SDA page must include six accessible FAQ accordions'],
   [!sda.includes('images.unsplash.com') && !sda.includes('available now') && !sda.includes('43 suburbs'), 'SDA page must not use remote demo images or unverified availability claims'],
-  [css.includes('.sda-role-grid') && css.includes('.sda-steps'), 'SDA responsive component styles must exist']
+  [sda.includes('Housing enquiry brief') && sda.includes('They do not search a live vacancy database') && sda.includes('This creates a conversation, not a property reservation'), 'SDA page must present preference gathering as an enquiry rather than a live property search'],
+  [sda.includes('Verified housing options will appear here') && sda.includes('Clear facts, without fictional listings') && sda.includes('Availability status and date confirmed'), 'SDA page must provide an honest verified-listing framework without sample properties'],
+  [!sda.includes('class="sda-property-card"') && !sda.includes('Book an inspection') && !sda.includes('Our properties'), 'SDA page must not imply current listings, agency or property ownership'],
+  [(sda.match(/class="sda-brief-fields"/g) || []).length === 1 && (sda.match(/role="listitem"/g) || []).length === 5, 'SDA housing brief must include five semantic enquiry considerations'],
+  [css.includes('.sda-property-hero') && css.includes('.sda-brief-panel') && css.includes('.sda-directory-state') && css.includes('.sda-responsibility-grid') && css.includes('.sda-preference-grid') && css.includes('.sda-steps'), 'SDA real-estate-inspired components must have responsive styles']
   ,[individualServicePages.every((file) => read(file).includes('service-story-hero') && read(file).includes('class="service-page ')), 'All eight individual service pages must use the service-story foundation']
   ,[servicePages.every((file) => read(file).includes('noindex,nofollow,noarchive') && read(file).includes('data-site-header') && read(file).includes('data-site-footer')), 'All service pages must retain staging metadata and shared shell mounts']
   ,[servicePages.every((file) => read(file).includes('href="contact.html"')), 'All service pages must provide a contact pathway']
@@ -211,9 +232,17 @@ const checks = [
   ,[supportCoordination.includes('We do not claim Specialist Support Coordination') && supportCoordination.includes('Participants remain free to choose other providers'), 'Support coordination page must state scope and participant choice safeguards']
   ,[capacityBuilding.includes('Not every activity can be claimed from every budget') && communityAccess.includes('Travel costs and support time are not always funded in the same way'), 'Capacity building and community access pages must qualify funding arrangements']
   ,[nursingCare.includes('This is not an emergency or urgent-response service') && nursingCare.includes('call <a href="tel:000">000</a>') && nursingCare.includes('We do not promise 24/7 nursing availability'), 'Nursing page must include emergency and availability disclaimers']
-  ,[nursingCare.includes('clinical governance review') && nursingCare.includes('Funding approval does not itself confirm'), 'Nursing page must qualify clinical scope and funding']
+  ,[nursingCare.includes('clinical governance review') && nursingCare.includes('Funding approval does not itself confirm') && nursingCare.includes('Emergency and acute medical care must be provided'), 'Nursing page must qualify clinical scope, funding and emergency limitations']
+  ,[nursingCare.includes('class="nursing-hero-art"') && nursingCare.includes('fetchpriority="high"') && nursingCare.includes('class="nursing-signature-line"') && nursingCare.includes('14_Nursing_Support.webp'), 'Nursing hero must prioritise the approved uncropped illustration and restrained line motif']
+  ,[(nursingCare.match(/class="clinical-path-marker"/g) || []).length === 4 && ['Information received','Scope and risk assessed','Competency confirmed','Care plan agreed'].every((heading) => nursingCare.includes(`<h3>${heading}</h3>`)), 'Nursing page must retain the four-stage clinical assessment journey']
+  ,[nursingCare.includes('id="clinical-journey"') && nursingCare.includes('href="#clinical-journey">How assessment works</a>') && nursingCare.includes('aria-label="Nursing care assessment pathway"'), 'Nursing journey must have an in-page hero route and accessible ordered label']
+  ,[['Clinical need','Safe delivery','Coordination','Arrangement'].every((term) => nursingCare.includes(`<dt>${term}</dt>`)) && nursingCare.includes('Not every nursing request will be within scope'), 'Nursing safety section must consolidate all approved assessment factors and suitability limits']
+  ,[nursingCare.includes('Clinical and non-clinical support have different purposes') && ['personal-care.html','in-home-aged-care.html','household-support.html'].every((file) => nursingCare.includes(`href="${file}"`)), 'Nursing page must distinguish and retain all three related non-clinical pathways']
+  ,[nursingCare.includes('Let’s talk through your nursing enquiry.') && nursingCare.includes('href="contact.html">Enquire about nursing care</a>') && nursingCare.includes('href="tel:1800244449">Call 1800 244 449</a>'), 'Nursing page must end with service-specific contact pathways']
+  ,[!['wound care','medication administration','injections','post-operative care'].some((claim) => nursingCare.toLowerCase().includes(claim)), 'Nursing page must not invent unapproved clinical activity claims']
   ,[css.includes('.service-story-art') && css.includes('.service-routine') && css.includes('.destination-route') && css.includes('.coordination-path') && css.includes('.clinical-path') && css.includes('.service-learning-loop'), 'Individual service composition styles must exist']
-  ,[css.includes('.service-manifesto-grid,.service-preference-layout') && css.includes('.service-day,.clinical-path,.coordination-path { grid-template-columns: 1fr; }'), 'Individual service layouts must include tablet and mobile responsive rules']
+  ,[css.includes('.service-manifesto-grid,.service-preference-layout') && css.includes('.service-day,.coordination-path { grid-template-columns: 1fr; }'), 'Individual service layouts must include tablet and mobile responsive rules']
+  ,[css.includes('.service-page-nursing h2') && css.includes('.nursing-suitability-layout') && css.includes('.clinical-path li:not(:last-child)::before'), 'Nursing editorial layout must remain scoped and switch to a connected vertical mobile journey']
   ,[shell.includes('<strong>NDIS support overview</strong>') && shell.includes('<strong>Individual NDIS support</strong>') && shell.includes('<strong>Support at Home</strong>'), 'Shared navigation must distinguish service overviews from the individual NDIS detail page']
   ,[shell.includes('class="button button-small mobile-nav-referral" href="referral.html">Make a referral</a>'), 'Mobile navigation must include the referral action']
   ,[app.includes("event.key !== 'Escape'") && app.includes("menuLabel.textContent = open ? 'Open menu' : 'Close menu'") && app.includes('closeNavigation(true)'), 'Mobile navigation must update its accessible name, close on Escape and return focus']
@@ -268,9 +297,18 @@ const checks = [
   ,[emDashAuditFiles.every((file) => !read(file).includes(String.fromCodePoint(0x2014))), 'Website pages and support files must not contain em dashes']
   ,[!ndis.includes('class="feature-card-grid"') && ndis.includes('class="ndis-story-grid"') && ndis.includes('class="ndis-service-directory"'), 'NDIS overview must replace the generic seven-card layout with editorial storytelling and compact navigation']
   ,[shell.includes("assistantScript.src = 'search-assistant.js'") && shell.includes("assistantMount.dataset.searchAssistant = ''"), 'Shared local shell must mount and load the independent search assistant']
+  ,[shell.includes("accessibilityScript.src = 'accessibility-widget.js'") && (shell.match(/dataAccessibilityWidgetScript|accessibilityWidgetScript/g) || []).length >= 1, 'Shared local shell must load the accessibility wrapper once']
+  ,[accessibilityWidget.includes("const VERSION = 'v1.8.0'") && accessibilityWidget.includes("position: 'bottom-left'") && accessibilityWidget.includes("menuFont: 'system'") && accessibilityWidget.includes('devTools: false'), 'Accessibility menu must remain pinned, bottom-left, local-font safe and free of public developer tools']
+  ,[accessibilityWidget.includes('OpenDyslexic3-Regular.woff') && accessibilityWidget.includes('AtkinsonHyperlegible-Regular.woff2') && accessibilityWidget.includes('Lexend-Regular.woff2') && !accessibilityWidget.includes('accessibleweb.pages.dev'), 'Accessibility readable fonts must use local approved assets']
+  ,[accessibilityWidget.includes("const POSITION_KEY = 'dd-accessibility-launcher-y'") && accessibilityWidget.includes('DRAG_THRESHOLD = 6') && accessibilityWidget.includes("launcher.style.touchAction = 'none'") && accessibilityWidget.includes("launcher.addEventListener('pointermove'") && accessibilityWidget.includes('deltaY = event.clientY - startY'), 'Accessibility launcher must support thresholded pointer and touch movement on the Y axis only']
+  ,[accessibilityWidget.includes("moveControl.hidden = true") && accessibilityWidget.includes("launcher.style.left = `${VIEWPORT_MARGIN}px`") && accessibilityWidget.includes("launcher.style.right = 'auto'") && !accessibilityWidget.includes('deltaX'), 'Accessibility launcher must remain locked to the left with the vendor horizontal move action disabled']
+  ,[accessibilityWidget.includes("window.visualViewport?.addEventListener('resize'") && accessibilityWidget.includes("window.visualViewport?.addEventListener('scroll'") && accessibilityWidget.includes('window.visualViewport?.offsetTop') && accessibilityWidget.includes('saveRatio(ratio)') && accessibilityWidget.includes('suppressClickUntil'), 'Accessibility launcher must persist, re-clamp within zoomed viewports and suppress accidental opening after a drag']
+  ,[searchAssistant.includes("new CustomEvent('dd:search-open')") && searchAssistant.includes('window.DarlingDaughtersSearchInstance') && accessibilityWidget.includes("document.addEventListener('dd:search-open'") && accessibilityWidget.includes('closeSearch()'), 'Search and accessibility panels must coordinate through the documented widget API and local lifecycle event']
+  ,[['accessible-web-widget.min.js','LICENSE','DISCLAIMER.md','SHA256SUMS.txt','fonts/OpenDyslexic3-Regular.woff','fonts/AtkinsonHyperlegible-Regular.woff2','fonts/Lexend-Regular.woff2','fonts/LICENSE.txt'].every((file) => fs.existsSync(path.join(root, 'assets', 'vendor', 'accessible-web-widget', 'v1.8.0', file))), 'Pinned accessibility bundle, readable fonts, checksums and licences must exist locally']
+  ,[privacy.includes('Accessibility preferences') && privacy.includes('local storage, session storage or a first-party cookie fallback'), 'Privacy review page must disclose functional accessibility preference storage']
   ,[searchAssistant.includes('Find the right support') && searchAssistant.includes('not a live chat or AI chatbot') && (searchAssistant.match(/<button type="button" data-search-suggestion>/g) || []).length === 4, 'Search assistant must identify itself as website search and provide four suggested questions']
   ,[searchAssistant.includes('const searchIndex = Object.freeze([') && searchAssistant.includes('const defaultRoutes = Object.freeze({') && searchAssistant.includes('window.DarlingDaughtersSearchConfig'), 'Search assistant must use a maintainable approved index and configurable route map']
-  ,[searchAssistant.includes("slice(0, 4)") && searchAssistant.includes("item.score >= 9") && searchAssistant.includes("bestScore - 12"), 'Search results must be relevance limited and return no more than four pages']
+  ,[searchAssistant.includes("slice(0, 4)") && searchAssistant.includes("item.score >= 7") && searchAssistant.includes("bestScore - 12") && searchAssistant.includes("responseType === 'related'") && searchAssistant.includes('seenUrls.has(result.url)'), 'Search results must use confidence-aware relevance limits, URL deduplication and return no more than four pages']
   ,[searchAssistant.includes("fetch(") === false && searchAssistant.includes('localStorage') === false && searchAssistant.includes('sessionStorage') === false && searchAssistant.includes('analytics') === false, 'Searches must remain client-side without storage, backend requests or analytics events']
   ,[searchAssistant.includes("event.key === 'Escape'") && searchAssistant.includes("launcher.focus()") && searchAssistant.includes('aria-live="polite"') && searchAssistant.includes('role="search"'), 'Search assistant must include keyboard, focus and live-result accessibility behaviour']
   ,[searchAssistant.includes('Call Triple Zero (000)') && searchAssistant.includes('tel:1800244449') && searchAssistant.includes('1800 244 449'), 'Search assistant must use verified emergency and no-result contact details']

@@ -3,6 +3,7 @@ const steps = [...document.querySelectorAll('[data-step]')];
 const progress = [...document.querySelectorAll('[data-progress]')];
 const errorSummary = document.querySelector('#form-errors');
 const errorText = document.querySelector('[data-error-text]');
+const staticStaging = ['.vercel.app', '.tmp.now'].some((suffix) => window.location.hostname.endsWith(suffix));
 let currentStep = 0;
 
 const riskQuestions = [
@@ -123,6 +124,12 @@ form.addEventListener('input', (event) => {
 });
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (staticStaging) {
+    errorText.textContent = 'Referral submission is disabled on this visual staging site. Please call 1800 244 449 or email hello@darlingdaughterscare.com.au.';
+    errorSummary.classList.add('is-visible');
+    errorSummary.focus();
+    return;
+  }
   if (!validateStep()) return;
   const data = values();
   data.sourcePage = window.location.pathname;

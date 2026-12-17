@@ -83,5 +83,7 @@ The local `site-shell.js` mount must not be copied into WordPress. WordPress sho
 - Confirm keyboard opening, Escape closing, focus return, visible focus and screen-reader status announcements.
 - Confirm page source and browser network tools show no search query requests, storage writes or analytics events.
 - Repeat the natural-language and service-distinction cases in `search-assistant-tests.mjs` against rendered WordPress results.
+- Verify service catalogue result anchors select the correct collection, reveal collapsed cards and focus the matching service.
+- Preserve the approved intent aliases, negation handling, confidence labels and related-result fallback when copying the search script.
 
 Production deployment requires a separate approval after WordPress staging validation. This implementation does not deploy or change production.

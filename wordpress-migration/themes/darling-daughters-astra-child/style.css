@@ -1,0 +1,102 @@
+/*
+Theme Name: Darling Daughters Astra Child
+Description: WordPress staging foundation for the approved Darling Daughters design.
+Author: Darling Daughters
+Template: astra
+Version: 0.1.0
+Text Domain: darling-daughters
+*/
+
+:root {
+  --dd-plum-950: #2b1233;
+  --dd-plum-900: #3b1648;
+  --dd-plum-800: #542060;
+  --dd-plum-700: #702a7e;
+  --dd-plum-100: #efe5f2;
+  --dd-lavender: #f6f0f7;
+  --dd-ivory: #fbf8f1;
+  --dd-cream: #f4eee3;
+  --dd-gold: #d9a441;
+  --dd-gold-soft: #f5dfaa;
+  --dd-sage: #dfe9df;
+  --dd-ink: #262128;
+  --dd-muted: #6c646d;
+  --dd-white: #fff;
+  --dd-border: rgba(59, 22, 72, 0.14);
+  --dd-container: min(1180px, calc(100% - 48px));
+  --dd-serif: "Fraunces", Georgia, serif;
+  --dd-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dd-radius-control: 12px;
+  --dd-radius-card: 24px;
+  --dd-radius-media: 36px;
+  --dd-shadow-subtle: 0 18px 45px rgba(43, 18, 51, 0.07);
+  --dd-shadow-raised: 0 26px 70px rgba(43, 18, 51, 0.12);
+  --dd-focus: #702a7e;
+  --dd-focus-dark: #f5dfaa;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--dd-ivory); color: var(--dd-ink); font-family: var(--dd-sans); font-size: 17px; line-height: 1.65; }
+body.admin-bar .dd-site-header { top: 32px; }
+img { max-width: 100%; height: auto; }
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--dd-focus); outline-offset: 4px; }
+.dd-container { width: var(--dd-container); margin-inline: auto; }
+.dd-screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.dd-skip-link { position: fixed; z-index: 10000; top: 12px; left: 12px; padding: 10px 16px; background: var(--dd-white); color: var(--dd-plum-900); transform: translateY(-160%); }
+.dd-skip-link:focus { transform: translateY(0); }
+.dd-staging-bar { display: flex; min-height: 36px; align-items: center; justify-content: center; gap: 12px; padding: 7px 20px; background: var(--dd-plum-950); color: var(--dd-white); font-size: 12px; text-align: center; }
+.dd-staging-bar span { color: rgba(255, 255, 255, 0.72); }
+.dd-site-header { position: sticky; z-index: 900; top: 0; border-bottom: 1px solid var(--dd-border); background: rgba(251, 248, 241, 0.95); backdrop-filter: blur(16px); }
+.dd-header-inner { display: flex; min-height: 88px; align-items: center; gap: 28px; }
+.dd-brand { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--dd-plum-950); font-family: var(--dd-serif); font-size: 24px; font-weight: 600; text-decoration: none; }
+.dd-brand img { display: block; width: auto; max-width: 170px; max-height: 72px; }
+.dd-primary-nav { margin-left: auto; }
+.dd-primary-nav .menu { display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; list-style: none; }
+.dd-primary-nav a { color: var(--dd-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.dd-primary-nav .current-menu-item > a, .dd-primary-nav .current-menu-ancestor > a { color: var(--dd-plum-700); box-shadow: inset 0 -2px var(--dd-gold); }
+.dd-header-actions { display: flex; align-items: center; gap: 15px; }
+.dd-phone-link { color: var(--dd-ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.dd-button, .wp-block-button__link { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 12px 22px; border: 1px solid var(--dd-plum-900); border-radius: 999px; background: var(--dd-plum-900); color: var(--dd-white); box-shadow: 0 12px 30px rgba(59, 22, 72, 0.18); font-size: 14px; font-weight: 700; text-decoration: none; }
+.dd-button:hover, .dd-button:focus-visible, .wp-block-button__link:hover, .wp-block-button__link:focus-visible { background: var(--dd-plum-700); color: var(--dd-white); }
+.dd-button-small { min-height: 43px; padding: 9px 17px; font-size: 13px; }
+.dd-menu-toggle { display: none; width: 46px; min-height: 42px; padding: 9px; border: 1px solid var(--dd-border); border-radius: var(--dd-radius-control); background: transparent; color: var(--dd-plum-900); }
+.dd-menu-toggle span:not(.dd-screen-reader-text) { display: block; height: 2px; margin: 4px 0; background: currentColor; }
+#dd-main { min-height: 50vh; }
+.dd-content-shell { width: var(--dd-container); margin-inline: auto; padding-block: clamp(48px, 7vw, 92px); }
+.dd-content-shell h1, .dd-content-shell h2, .dd-content-shell h3 { color: var(--dd-plum-950); font-family: var(--dd-serif); line-height: 1.08; letter-spacing: -0.025em; }
+.dd-content-shell h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
+.dd-content-shell h2 { font-size: clamp(2.3rem, 4.5vw, 4.2rem); }
+.dd-site-footer { padding-top: 68px; background: var(--dd-plum-950); color: rgba(255, 255, 255, 0.84); }
+.dd-site-footer :where(a, button):focus-visible { outline-color: var(--dd-focus-dark); }
+.dd-footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: clamp(28px, 5vw, 65px); padding-bottom: 55px; }
+.dd-footer-grid h2 { color: var(--dd-white); font-family: var(--dd-serif); font-size: 22px; }
+.dd-footer-grid h3 { margin: 22px 0 7px; color: var(--dd-gold-soft); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.dd-footer-grid a { display: block; margin: 7px 0; color: var(--dd-white); text-decoration: none; }
+.dd-footer-menu { margin: 0; padding: 0; list-style: none; }
+.dd-footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.dd-footer-bottom .dd-container { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 20px; font-size: 13px; }
+
+@media (max-width: 921px) {
+  body.admin-bar .dd-site-header { top: 46px; }
+  .dd-menu-toggle { display: block; margin-left: auto; }
+  .dd-primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; padding: 20px 24px 28px; border-top: 1px solid var(--dd-border); background: var(--dd-ivory); box-shadow: var(--dd-shadow-subtle); }
+  .dd-primary-nav.is-open { display: block; }
+  .dd-primary-nav .menu { align-items: stretch; flex-direction: column; gap: 4px; }
+  .dd-primary-nav a { display: block; padding: 10px 4px; }
+  .dd-header-actions { display: none; }
+  .dd-footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  :root { --dd-container: min(100% - 28px, 720px); }
+  .dd-staging-bar { align-items: center; flex-direction: column; gap: 0; }
+  .dd-header-inner { min-height: 74px; }
+  .dd-brand img { max-width: 145px; max-height: 62px; }
+  .dd-footer-grid { grid-template-columns: 1fr; }
+  .dd-footer-bottom .dd-container { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

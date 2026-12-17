@@ -111,8 +111,17 @@ document.querySelectorAll('[data-accordion]').forEach((item) => {
 const contactForm = document.querySelector('#contact-demo-form');
 const contactMessage = document.querySelector('#contact-demo-message');
 if (contactForm && contactMessage) {
+  const staticStaging = ['.vercel.app', '.tmp.now'].some((suffix) => window.location.hostname.endsWith(suffix));
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  if (staticStaging && submitButton) {
+    submitButton.textContent = 'Form disabled on staging';
+    submitButton.disabled = true;
+    contactMessage.classList.add('is-visible', 'is-error');
+    contactMessage.textContent = 'This visual staging site does not send enquiries. Please call 1800 244 449 or email hello@darlingdaughterscare.com.au.';
+  }
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (staticStaging) return;
     contactMessage.classList.remove('is-visible');
     if (!contactForm.reportValidity()) return;
     const button = contactForm.querySelector('button[type="submit"]');
@@ -199,6 +208,33 @@ document.querySelectorAll('[data-service-explorer]').forEach((explorer) => {
       }
     });
   });
+
+  const revealLinkedService = () => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    if (!targetId) return;
+    const card = document.getElementById(targetId);
+    if (!card?.classList.contains('illustrated-service-card') || !explorer.contains(card)) return;
+    const collection = card.closest('[data-service-collection]');
+    const tab = tabs.find((item) => item.getAttribute('aria-controls') === collection?.id);
+    if (tab) activateTab(tab);
+    if (collection) {
+      collection.classList.add('is-expanded');
+      const button = collection.querySelector('[data-service-expand]');
+      const label = button?.querySelector('[data-expand-label]');
+      button?.setAttribute('aria-expanded', 'true');
+      if (label) label.textContent = 'Show fewer services';
+    }
+    card.tabIndex = -1;
+    window.requestAnimationFrame(() => {
+      card.classList.add('is-search-target');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.focus({ preventScroll: true });
+      window.setTimeout(() => card.classList.remove('is-search-target'), 3500);
+    });
+  };
+
+  revealLinkedService();
+  window.addEventListener('hashchange', revealLinkedService);
 });
 
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {

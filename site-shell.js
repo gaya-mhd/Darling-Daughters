@@ -96,3 +96,11 @@ if (!document.querySelector('script[data-search-assistant-script]')) {
   assistantScript.dataset.searchAssistantScript = '';
   document.body.append(assistantScript);
 }
+
+if (!document.querySelector('script[data-accessibility-widget-script]')) {
+  const accessibilityScript = document.createElement('script');
+  accessibilityScript.src = 'accessibility-widget.js';
+  accessibilityScript.defer = true;
+  accessibilityScript.dataset.accessibilityWidgetScript = '';
+  document.body.append(accessibilityScript);
+}
